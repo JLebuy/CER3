@@ -1,69 +1,36 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
-</head>
+<html lang="es">
+<head><meta charset="UTF-8"><title>{{ titulo }}</title></head>
 <body>
+  <h1>{{ titulo }}</h1>
 
-    {% if act.clima %}
-        <p>
-            Clima previsto: {{ act.clima.condicion }} |
-            Mín: {{ act.clima.temp_min }}°C / Máx: {{ act.clima.temp_max }}°C
-        </p>
-    {% endif %}    
+  {% for act in actividades %}
+    <article>
+      <h2>{{ act.nombre }}</h2>
+      <p>{{ act.descripcion }}</p>
+      <p>${{ act.precioPersona }}</p>
+      <p>Cupos: {{ act.capacidad }}</p>
 
-    <header>
-        <nav id="navbar-principal">
-        <strong>Turismo</strong>
-        <ul>
-            <li><a href="/inicio/">Inicio</a></li>
-        </ul>
-        </nav>
-    </header>
+      {% if act.clima %}
+        <p><strong>Clima:</strong> {{ act.clima.condicion }}
+          ({{ act.clima.temp_min }}°C / {{ act.clima.temp_max }}°C)</p>
+      {% endif %}
 
-    <main>
-        <div class="contenedor">
-        <h1>{{ titulo }}</h1>
+      <a href="{% url 'descripcion' %}?id={{ act.id_actividad }}">Ver detalle</a>
+    </article>
+    {% empty %}
+        <p>No hay experiencias publicadas.</p>
+    {% endfor %}
 
-        <section id="catalogo-actividades">
-            <div class="grilla">
-            {% for act in actividades %}
-                <article class="tarjeta">
-                <div>
-                    <span class="badge badge-disponible">Cupos: {{ act.capacidad }}</span>
-                    <h2>{{ act.nombre }}</h2>
-                    <p>{{ act.descripcion }}</p>
-                    <p class="tarjeta-precio">${{ act.precioPersona }}</p>
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'mis_reservas' %}">Mis reservas</a></p>
+    {% endif %}
 
-                    {% if act.clima %}
-                    <div class="clima-box">
-                        <strong>Clima:</strong> {{ act.clima.condicion }}
-                        ({{ act.clima.temp_min }}°C / {{ act.clima.temp_max }}°C)
-                    </div>
-                    {% endif %}
-                </div>
-
-                <a class="btn" href="descripcion.html">Ver detalle</a>
-                </article>
-            {% endfor %}
-            </div>
-        </section>
-        </div>
-    </main>
-
-    <footer id="footer-principal">
-        <p>Agencia de Turismo</p>
-    </footer>
-
-    {%if user.is_authenticated%}
-        <a href="{%url 'mis_reservas'%}">
-            Mis reservas
-        </a>
-    {%endif%}
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+    </form>
 
 </body>
 </html>

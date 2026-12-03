@@ -3,6 +3,13 @@ from django.shortcuts import render
 from .models import Actividad, Reserva
 from .forms import ReservaForm
 from .services import obtener_clima_actividad
+from django.contrib.auth import logout
+from django.shortcuts import redirect
+
+
+def cerrar_sesion(request):
+    logout(request)
+    return redirect("inicio")
 
 
 def inicio(request):
@@ -13,7 +20,7 @@ def inicio(request):
         act.clima = obtener_clima_actividad(act)
 
     data = {
-        "titulo": 'este es mi título',
+        "titulo": 'Explora nuestras experiencias turísticas',
         "actividades": lista,
     }
 
