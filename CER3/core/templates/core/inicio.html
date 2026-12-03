@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <header>
+        <h1>{{titulo}}</h1>
+            <p>
+                Descubre lugares de interés histórico y cultural registrados por nuestra fundación.
+            </p>
+    </header>
+
+    <section>
+        <h4>Quiénes somos</h4>
+            <p>
+                Fundación Patrimonio Vivo impulsa el ejercicio pleno de los derechos culturales, convencido de que la cultura es esencial para el desarrollo humano. Promueve una sociedad con acceso amplio a la cultura, que forja identidades basadas en la diversidad, el respeto y la democracia.
+            </p>
+        <h4>Misión</h4>
+            <p>
+                Promover la difusión, la reflexión, la creación y el diálogo en torno a sitios patrimoniales y con valor histórico, vinculándose con múltiples territorios y creando comunidad con el fin de contribuir a garantizar el ejercicio de los Derechos Culturales.
+            </p>
+    </section>
+    
+    <main>
+        {%for actividad in actividades%}
+            <article class="tarjeta">
+                <div class="actividad">
+                    <a href="{%url 'descripcion'%}?id={{actividad.id_actividad}}"><h2>{{actividad.nombre}}</h2></a>
+                    <p>
+                        <strong>Ubicación:</strong>
+                        {{actividad.ubicacion}}
+                    </p>
+                    <p>
+                        <strong>Construido en:</strong>
+                        {{actividad.fechaActividad|date:"d/m/Y"}}
+                    </p>
+                    <p>
+                        <strong>Categoría:</strong>
+                        {{actividad.categorias.nombre}}
+                    </p>
+                    <p>
+                        {{actividad.descripcion}}
+                    </p>
+                </div>
+            </article>
+        {%endfor%} 
+    </main>
+</body>
+</html>
