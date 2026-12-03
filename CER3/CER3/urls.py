@@ -23,6 +23,8 @@ urlpatterns = [
     path('inicio/',views.inicio,name="inicio"),
     path('login/',views.login,name="login"),
     path('reservar/',views.reservar,name="reservar"),
+    path('mis-reservas/',views.mis_reservas,name="mis_reservas"),
+    path('cancelar-reserva/',views.cancelar_reserva,name="cancelar_reserva"),
     path('descripcion/',views.descripcion,name='descripcion'),
     path('accounts/', include('django.contrib.auth.urls')),
 ]

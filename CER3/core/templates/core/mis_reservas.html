@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mis reservas</h1>
+
+    {% for reserva in reservas %}
+        <article>
+            <h2>{{ reserva.actividad.nombre }}</h2>
+            <p>
+                Participantes:
+                {{ reserva.cantidadParticipantes }}
+            </p>
+            <p>
+                Costo total:
+                ${{ reserva.costoTotal }}
+            </p>
+            <p>
+                Fecha de reserva:
+                {{ reserva.fechaReserva|date:"d/m/Y H:i" }}
+            </p>
+            <p>
+                Estado:
+                {{ reserva.get_estado_display }}
+            </p>
+        </article>
+    {% empty %}
+        <p>Todavía no tienes reservas registradas.</p>
+    {% endfor %}
+
+    {%if reserva.estado == 'activa'%}
+        <a href="{%url 'cancelar_reserva'%}?id={{reserva.id_reserva}}">
+            Cancelar reserva
+        </a>
+    {% else %}
+        <p>Esta reserva está cancelada.</p>
+    {%endif%}
+
+</body>
+</html>

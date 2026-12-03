@@ -7,14 +7,23 @@
 </head>
 <body>
 
-    <h1>Reserva de actividad</h1>
-    <h2>{{actividad.nombre}}</h2>
+    <h1>Reservar actividad</h1>
+    <h2>{{ actividad.nombre }}</h2>
 
-    <form method="post">
+    {% if reserva_exitosa %}
+        <p>La reserva fue registrada correctamente.</p>
+    {% endif %}
+
+    <form
+        method="post"
+        action="{% url 'reservar' %}?id={{ actividad.id_actividad }}"
+    >
         {% csrf_token %}
+
         {{ formulario.as_p }}
+
         <button type="submit">
-            Reservar
+            Confirmar reserva
         </button>
     </form>
 

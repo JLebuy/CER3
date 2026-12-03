@@ -17,7 +17,8 @@ class Actividad(models.Model):
     nombre = models.CharField(max_length=60)
     descripcion = models.CharField(max_length=200, blank=True)
     ubicacion = models.CharField()
-    coordenadas = models.CharField() #por especificar
+    latitud = models.DecimalField(max_digits=9, decimal_places=6)
+    longitud = models.DecimalField(max_digits=9, decimal_places=6)#por especificar
     imagen = models.ImageField(blank=True)
     fechaActividad = models.DateTimeField(auto_now_add=True) #formato
     duracion = models.IntegerField()
@@ -34,7 +35,7 @@ class Actividad(models.Model):
 
 
 class Reserva(models.Model):
-    estados = [('Activa','activa'),('Cancelada','cancelada')]
+    estados = [('activa','Activa'),('cancelada','Cancelada')]
     id_reserva = models.AutoField(primary_key=True)
     cliente = models.ForeignKey(
         'auth.User',
@@ -84,7 +85,6 @@ class Reserva(models.Model):
                 f'Solo quedan {disponibles} cupos disponibles.'
             )
 
-    def __str__(self):
-        return "Reserva " + str(self.id_reserva) + ": " + self.actividad.nombre #username
+
 
 

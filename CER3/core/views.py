@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from .models import Actividad, Reserva
 from .forms import ReservaForm
@@ -34,46 +35,80 @@ def login(request):
     return render(request,'registration/login.html')
 
 
+@login_required
 def reservar(request):
 
     id_actividad = request.GET.get('id')
+
     actividad = Actividad.objects.get(
         id_actividad=id_actividad
     )
 
+    reserva_exitosa = False
+
     if request.method == 'POST':
-        formulario = ReservaForm(request.POST)
-        print("Formulario enviado")
+
+        reserva_inicial = Reserva(
+            cliente=request.user,
+            actividad=actividad
+        )
+
+        formulario = ReservaForm(
+            request.POST,
+            instance=reserva_inicial
+        )
+
+        if formulario.is_valid():
+            formulario.save()
+            reserva_exitosa = True
+
     else:
         formulario = ReservaForm()
 
     data = {
         'actividad': actividad,
         'formulario': formulario,
+        'reserva_exitosa': reserva_exitosa,
     }
 
     return render(request,'core/reservar.html',data)
 
 
+@login_required
+def mis_reservas(request):
 
-    
+    lista_reservas = Reserva.objects.filter(
+        cliente=request.user
+    ).order_by('-fechaReserva')
+
+    data = {
+        'reservas': lista_reservas,
+    }
+
+    return render(
+        request,'core/mis_reservas.html',data)
 
 
+@login_required
+def cancelar_reserva(request):
 
+    id_reserva = request.GET.get('id')
 
+    reserva = Reserva.objects.get(
+        id_reserva=id_reserva,
+        cliente=request.user
+    )
 
+    if request.method == 'POST':
+        reserva.estado = 'cancelada'
+        reserva.save()
+        cancelacion_exitosa = True
+    else:
+        cancelacion_exitosa = False
 
-#if orden == 'categoria':
-#        lista = Patrimonial.objects.all().order_by('id_categoria__nombre', 'nombre')
-#        mensaje = "Volver a orden por defecto"
-#        url = "?"
-#    else:
-#        lista = Patrimonial.objects.all().order_by('id_patrimonial')
-#        mensaje = "Ordenar por categoría"
-#        url = "?orden=categoria"
-#
-#    categoria_id = request.GET.get('categoria')
-#    if categoria_id:
-#        lista = lista.filter(
-#            id_categoria=categoria_id
-#        )
+    data = {
+        'reserva': reserva,
+        'cancelacion_exitosa': cancelacion_exitosa,
+    }
+
+    return render(request,'core/cancelar_reserva.html',data)
