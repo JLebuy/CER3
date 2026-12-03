@@ -1,0 +1,42 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
+</head>
+<body>
+    
+    <h1>Cancelar reserva</h1>
+
+    {%if cancelacion_exitosa%}
+        <p>La reserva fue cancelada correctamente.</p>
+        <a href="{% url 'mis_reservas' %}">Volver a mis reservas</a>
+
+    {%else%}
+        <p>
+            ¿Deseas cancelar la reserva para
+            <strong>{{ reserva.actividad.nombre }}</strong>?
+        </p>
+        <p>
+            Participantes: {{ reserva.cantidadParticipantes }}
+        </p>
+        <form
+            method="post"
+            action="{% url 'cancelar_reserva' %}?id={{ reserva.id_reserva }}"
+        >
+            {% csrf_token %}
+
+            <button type="submit">
+                Confirmar cancelación
+            </button>
+        </form>
+
+        <a href="{% url 'mis_reservas' %}">No cancelar</a>
+
+    {%endif%}
+
+</body>
+</html>

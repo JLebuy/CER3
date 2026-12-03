@@ -17,12 +17,18 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from core import views
+from core.api_views import ActividadListAPIView, ActividadDetailAPIView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('inicio/',views.inicio,name="inicio"),
     path('login/',views.login,name="login"),
     path('reservar/',views.reservar,name="reservar"),
+    path('mis-reservas/',views.mis_reservas,name="mis_reservas"),
+    path('cancelar-reserva/',views.cancelar_reserva,name="cancelar_reserva"),
     path('descripcion/',views.descripcion,name='descripcion'),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('api/actividades/', ActividadListAPIView.as_view(), name='api-actividades-list'),
+    path('api/actividades/<int:pk>/', ActividadDetailAPIView.as_view(), name='api-actividades-detail'),
 ]
